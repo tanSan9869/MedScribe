@@ -1,0 +1,6 @@
+flask
+flask-cors
+pymongo
+python-dotenv
+google-cloud-speech
+google-genai

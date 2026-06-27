@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedScribe — Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white rounded-2xl shadow-lg p-10 w-full max-w-md">
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <div class="text-4xl mb-2">🩺</div>
+      <h1 class="text-3xl font-bold text-blue-700">MedScribe</h1>
+      <p class="text-gray-400 text-sm mt-1">AI-Powered Clinical Documentation</p>
+    </div>
+
+    <!-- Error -->
+    {% if error %}
+    <div class="bg-red-100 text-red-600 text-sm rounded-lg px-4 py-2 mb-4 text-center">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Form -->
+    <form method="POST" action="/login" class="space-y-5">
+
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Username</label>
+        <input
+          type="text"
+          name="username"
+          placeholder="doctor"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="••••"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200"
+      >
+        Login
+      </button>
+
+    </form>
+
+    <p class="text-center text-xs text-gray-400 mt-6">
+      Demo credentials: <span class="font-mono text-blue-500">doctor / 1234</span>
+    </p>
+
+  </div>
+
+</body>
+</html>
